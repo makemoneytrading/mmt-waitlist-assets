@@ -196,6 +196,29 @@
       #mmt-hp3-root .tr-card{flex:0 0 78%;scroll-snap-align:start}
       #mmt-hp3-root .tr-key{grid-template-columns:1fr;gap:12px}
     }
+    /* No duplicate videos under The MMT Challenge (all are in the tiers above) */
+    #mmt-hp3-root #vgrid-chal{display:none!important}
+    /* Softer, friendlier calculators (30 Nov 2026) */
+    #mmt-hp3-root .calc2{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:24px;box-shadow:none}
+    #mmt-hp3-root .calc2-eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--orange);background:rgba(255,107,26,.1);border-radius:999px;padding:6px 12px;margin:0 auto 14px;width:max-content;justify-self:center;align-self:start}
+    #mmt-hp3-root .calc2-title{font:700 clamp(24px,2.6vw,30px)/1.25 'Inter',sans-serif;text-transform:none;letter-spacing:-.015em;color:var(--ink)}
+    #mmt-hp3-root .calc2-title br{display:none}
+    #mmt-hp3-root .calc2-title .hl{display:block;color:var(--orange)}
+    #mmt-hp3-root .c2-k{font-size:13px;font-weight:500;color:var(--ink-2)}
+    #mmt-hp3-root .c2-w{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:2px 14px}
+    #mmt-hp3-root .c2-w:focus-within{border-color:rgba(255,107,26,.7);background:rgba(255,107,26,.06)}
+    #mmt-hp3-root .c2-c,#mmt-hp3-root .calc2-inputs--3 .c2-c{font-size:17px;font-weight:600;color:var(--ink-3)}
+    #mmt-hp3-root .c2-w input,#mmt-hp3-root .calc2-inputs--3 .c2-w input{font:600 20px/1.2 'Inter',sans-serif;letter-spacing:0;padding:12px 0;font-variant-numeric:tabular-nums}
+    #mmt-hp3-root .c2r-label{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink-2)}
+    #mmt-hp3-root .c2r-big{font:800 clamp(40px,4.6vw,54px)/1.05 'Inter',sans-serif;letter-spacing:-.03em;color:var(--orange)}
+    #mmt-hp3-root .c2r-unit{font-size:.34em;font-weight:600;letter-spacing:0;color:var(--ink-3)}
+    #mmt-hp3-root .c2-yrs{border-color:rgba(255,255,255,.1)}
+    #mmt-hp3-root .c2-yr{font-weight:600}
+    #mmt-hp3-root a.c2-results{font-size:16px;padding:15px 30px;box-shadow:none}
+    @media(max-width:640px){
+      #mmt-hp3-root .calc2-title{font-size:23px}
+      #mmt-hp3-root .c2r-big{font-size:42px}
+    }
     /* Results-page style tiers + spread (30 Nov 2026) */
     #mmt-hp3-root .rs{max-width:960px;margin:0 auto 64px;text-align:center}
     #mmt-hp3-root .rs-t{font:400 clamp(28px,3.4vw,40px)/1.1 'Anton','Inter',sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--ink);margin:0 0 10px}
