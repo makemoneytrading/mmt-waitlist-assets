@@ -292,20 +292,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ];
   var SHOW = 3;
   hostTop.className = 'tr-wrap';
-  var head = hostTop.parentNode.querySelector('.s-head');
-  if (head && !head.querySelector('.tr-sub')) {
-    var sub = document.createElement('p');
-    sub.className = 'tr-sub';
-    sub.textContent = 'The best, the everyday and the slower starts. We show all three, so you know what to actually expect.';
-    var ttl = head.querySelector('.s-title');
-    if (ttl && ttl.nextSibling) head.insertBefore(sub, ttl.nextSibling); else head.appendChild(sub);
-  }
-  var total = 0; TIERS.forEach(function(t){ total += t.ids.length; });
-  var tabs = document.createElement('div');
-  tabs.className = 'tr-tabs'; tabs.setAttribute('role','tablist');
-  tabs.innerHTML = '<button type="button" class="tr-tab on" data-tier="all">All <span class="tr-cnt">' + total + '</span></button>' +
-    TIERS.map(function(t){ return '<button type="button" class="tr-tab" data-tier="' + t.k + '"><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + ' <span class="tr-cnt">' + t.ids.length + '</span></button>'; }).join('');
-  hostTop.appendChild(tabs);
   TIERS.forEach(function(t){
     var sec = document.createElement('div');
     sec.className = 'tr-tier'; sec.setAttribute('data-tier', t.k);
@@ -337,16 +323,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   fine.className = 'tr-fine';
   fine.textContent = 'Individual results vary. Exceptional results are not typical and are not a prediction of your results. Trading involves risk. AFSL #460940 / AR #1310836.';
   hostTop.appendChild(fine);
-  tabs.addEventListener('click', function(e){
-    var b = e.target.closest('.tr-tab'); if (!b) return;
-    var k = b.getAttribute('data-tier');
-    Array.prototype.forEach.call(tabs.querySelectorAll('.tr-tab'), function(x){ x.classList.toggle('on', x === b); });
-    Array.prototype.forEach.call(hostTop.querySelectorAll('.tr-tier'), function(sec){
-      var match = k === 'all' || sec.getAttribute('data-tier') === k;
-      sec.style.display = match ? '' : 'none';
-      sec.classList.toggle('tr-open', k !== 'all');
-    });
-  });
 })();
 
 // Shared calc helpers
