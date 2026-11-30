@@ -224,6 +224,9 @@
     #mmt-hp3-root .rs-t{font:400 clamp(28px,3.4vw,40px)/1.1 'Anton','Inter',sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--ink);margin:0 0 10px}
     #mmt-hp3-root .rs-sub{color:var(--ink-2);margin:0 auto 22px;max-width:720px;font-size:16px;line-height:1.5}
     #mmt-hp3-root .rs-bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--line-2)}
+    #mmt-hp3-root .rs-sub b{color:var(--ink);font-weight:700}
+    #mmt-hp3-root .rs-link{color:var(--orange);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    #mmt-hp3-root .rs-link:hover{color:#fff}
     #mmt-hp3-root .rs-bar{height:34px;border:0;background:#1a1a1a}
     #mmt-hp3-root .rs-bar span{display:flex;align-items:center;justify-content:center;height:100%;min-width:34px;font:800 13px/1 'Inter',sans-serif;color:#0a0a0a;white-space:nowrap}
     #mmt-hp3-root .rs-key{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:14px;color:var(--ink-2);font-size:14px}
@@ -382,7 +385,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ];
   var rs = document.createElement('div');
   rs.className = 'rs';
-  rs.innerHTML = '<p class="rs-sub">Of the last 300 posts in our private community that state a dollar amount, the typical post was $1,775. Here is how they break down.</p>' +
+  rs.innerHTML = '<p class="rs-sub">The average <b>profit per trade</b> over the last 300 posts in our private community was $1,675. See every post yourself at <a class="rs-link" href="https://results.makemoney.com.au" target="_blank" rel="noopener">results.makemoney.com.au</a>.</p>' +
     '<div class="rs-bar" role="img" aria-label="' + SPREAD.map(function(x){ return x.pct + '% ' + x.n; }).join(', ') + '">' +
       SPREAD.map(function(x){ return '<span style="width:' + x.pct + '%;background:' + x.c + '">' + x.pct + '%</span>'; }).join('') +
     '</div>' +
