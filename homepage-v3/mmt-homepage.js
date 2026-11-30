@@ -376,7 +376,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   };
   // Results spread (copy and split supplied by Mitch, 30 Nov 2026). Biggest segment first.
   var SPREAD = [
-    { n:'Everyday, $200 to $1,999', pct:73, c:'#f2c14e' },
+    { n:'Everyday, $200 to $1,999', pct:73, c:'#3ccf8e' },
     { n:'Exceptional, $2,000 and up', pct:21, c:'var(--orange)' },
     { n:'Below average, under $200', pct:6, c:'#9aa0a6' }
   ];
