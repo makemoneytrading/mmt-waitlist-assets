@@ -224,7 +224,8 @@
     #mmt-hp3-root .rs-t{font:400 clamp(28px,3.4vw,40px)/1.1 'Anton','Inter',sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--ink);margin:0 0 10px}
     #mmt-hp3-root .rs-sub{color:var(--ink-2);margin:0 auto 22px;max-width:720px;font-size:16px;line-height:1.5}
     #mmt-hp3-root .rs-bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--line-2)}
-    #mmt-hp3-root .rs-bar span{display:block;height:100%}
+    #mmt-hp3-root .rs-bar{height:34px;border:0;background:#1a1a1a}
+    #mmt-hp3-root .rs-bar span{display:flex;align-items:center;justify-content:center;height:100%;min-width:34px;font:800 13px/1 'Inter',sans-serif;color:#0a0a0a;white-space:nowrap}
     #mmt-hp3-root .rs-key{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:14px;color:var(--ink-2);font-size:14px}
     #mmt-hp3-root .rs-key b{color:var(--ink)}
     #mmt-hp3-root .rs-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
@@ -372,14 +373,19 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     'zouE4p2cyB0': { stat:'1,100%', unit:'ROI in 6 months', who:'A school principal' },
     'ErrtrxNCFU0': { stat:'$1.2M', unit:'in 6 months', who:'Ryan, a QLD farmer' }
   };
-  // Results spread, from results.makemoney.com.au (#share-your-wins posts stating a dollar amount)
-  var SPREAD = { n:189, low:13, up:176, median:'$775' };
+  // Results spread (copy and split supplied by Mitch, 30 Nov 2026). Biggest segment first.
+  var SPREAD = [
+    { n:'Everyday, $200 to $1,999', pct:73, c:'#f2c14e' },
+    { n:'Exceptional, $2,000 and up', pct:21, c:'var(--orange)' },
+    { n:'Below average, under $200', pct:6, c:'#9aa0a6' }
+  ];
   var rs = document.createElement('div');
   rs.className = 'rs';
-  rs.innerHTML = '<h2 class="rs-t">How the results really spread</h2>' +
-    '<p class="rs-sub">Of the last ' + SPREAD.n + ' posts in #share-your-wins that state a dollar amount, the typical post was ' + SPREAD.median + '. Here is how they break down.</p>' +
-    '<div class="rs-bar" role="img" aria-label="' + SPREAD.low + ' below average posts and ' + SPREAD.up + ' everyday posts"><span style="width:' + (Math.round(SPREAD.low / SPREAD.n * 1000) / 10) + '%;background:#9aa0a6"></span><span style="width:' + (Math.round(SPREAD.up / SPREAD.n * 1000) / 10) + '%;background:var(--orange)"></span></div>' +
-    '<div class="rs-key"><span><i style="background:#9aa0a6"></i>Below average, under $200 <b>' + SPREAD.low + '</b></span><span><i style="background:var(--orange)"></i>Everyday, $200 and up <b>' + SPREAD.up + '</b></span></div>';
+  rs.innerHTML = '<p class="rs-sub">Of the last 300 posts in our private community that state a dollar amount, the typical post was $1,775. Here is how they break down.</p>' +
+    '<div class="rs-bar" role="img" aria-label="' + SPREAD.map(function(x){ return x.pct + '% ' + x.n; }).join(', ') + '">' +
+      SPREAD.map(function(x){ return '<span style="width:' + x.pct + '%;background:' + x.c + '">' + x.pct + '%</span>'; }).join('') +
+    '</div>' +
+    '<div class="rs-key">' + SPREAD.map(function(x){ return '<span><i style="background:' + x.c + '"></i>' + x.n + '</span>'; }).join('') + '</div>';
   hostTop.parentNode.insertBefore(rs, hostTop);
   var SHOW = 3;
   hostTop.className = 'tr-wrap';
