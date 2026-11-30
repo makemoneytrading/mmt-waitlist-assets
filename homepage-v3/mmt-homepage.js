@@ -407,7 +407,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ];
   var rs = document.createElement('div');
   rs.className = 'rs';
-  rs.innerHTML = '<p class="rs-sub">The average <b>profit per trade</b> over the last 300 posts in our private community was $1,675. See every post yourself at <a class="rs-link" href="https://results.makemoney.com.au" target="_blank" rel="noopener">results.makemoney.com.au</a>.</p>' +
+  rs.innerHTML = '<p class="rs-sub">The average <b>profit per trade</b> over the last 300 posts in our private community was $1,427. See every post yourself at <a class="rs-link" href="https://results.makemoney.com.au" target="_blank" rel="noopener">results.makemoney.com.au</a>.</p>' +
     '<div class="rs-bar" role="img" aria-label="' + SPREAD.map(function(x){ return x.pct + '% ' + x.n; }).join(', ') + '">' +
       SPREAD.map(function(x){ return '<span style="width:' + x.pct + '%;background:' + x.c + '">' + x.pct + '%</span>'; }).join('') +
     '</div>' +
