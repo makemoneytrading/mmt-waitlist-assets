@@ -161,7 +161,7 @@
     #mmt-hp3-root .tr-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
     #mmt-hp3-root .tr-d-ex{background:var(--orange)}#mmt-hp3-root .tr-d-ev{background:#3ccf8e}#mmt-hp3-root .tr-d-ba{background:#9a9890}
     #mmt-hp3-root .tr-tier{margin-bottom:44px;text-align:left}
-    #mmt-hp3-root .tr-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+    #mmt-hp3-root .tr-h{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
     #mmt-hp3-root .tr-t{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin:0;color:var(--ink)}
     #mmt-hp3-root .tr-d{color:var(--ink-3);font-size:14px;margin:4px 0 0}
     #mmt-hp3-root .tr-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;white-space:nowrap}
@@ -188,7 +188,7 @@
       #mmt-hp3-root .tr-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 30px;padding:0 20px 4px;gap:8px;scrollbar-width:none}
       #mmt-hp3-root .tr-tabs::-webkit-scrollbar{display:none}
       #mmt-hp3-root .tr-tab{padding:9px 13px;font-size:13px;white-space:nowrap;flex-shrink:0}
-      #mmt-hp3-root .tr-h{flex-direction:column;align-items:flex-start;gap:8px}
+      #mmt-hp3-root .tr-h{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
       #mmt-hp3-root .tr-t{font-size:19px}
       #mmt-hp3-root .tr-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 4px;scroll-padding-left:20px;scrollbar-width:none}
       #mmt-hp3-root .tr-row::-webkit-scrollbar{display:none}
@@ -295,7 +295,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   TIERS.forEach(function(t){
     var sec = document.createElement('div');
     sec.className = 'tr-tier'; sec.setAttribute('data-tier', t.k);
-    sec.innerHTML = '<div class="tr-h"><div><h3 class="tr-t"><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + '</h3><p class="tr-d">' + t.d + '</p></div><span class="tr-tag tr-g-' + t.k + '">' + t.tag + '</span></div>';
+    sec.innerHTML = '<div class="tr-h"><div><h3 class="tr-t"><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + '</h3></div><span class="tr-tag tr-g-' + t.k + '">' + t.tag + '</span></div>';
     var row = document.createElement('div'); row.className = 'tr-row';
     t.ids.forEach(function(id, i){
       var v = byId(id); if (!v) return;
@@ -319,10 +319,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   key.className = 'tr-key';
   key.innerHTML = TIERS.map(function(t){ return '<div><b><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + '</b>' + ({ex:'Our top case studies. Rare, not typical.',ev:'Members applying the process consistently.',ba:'Slower starts, smaller wins, still building.'})[t.k] + '</div>'; }).join('');
   hostTop.appendChild(key);
-  var fine = document.createElement('p');
-  fine.className = 'tr-fine';
-  fine.textContent = 'Individual results vary. Exceptional results are not typical and are not a prediction of your results. Trading involves risk. AFSL #460940 / AR #1310836.';
-  hostTop.appendChild(fine);
 })();
 
 // Shared calc helpers
