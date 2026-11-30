@@ -148,6 +148,54 @@
     @media(min-width:641px){#mmt-hp3-root .education-title{white-space:nowrap}#mmt-hp3-root .education-title>span{display:inline}#mmt-hp3-root .education-title>span+span{margin-left:.26em}}
     @media(max-width:640px){#mmt-hp3-root .education-title{line-height:1.04}#mmt-hp3-root .education-title>span{font-size:min(10.6cqi,46px);text-wrap:balance}#mmt-hp3-root .education-title .et-nw{white-space:nowrap}}
   `;
+
+  styleEl.textContent += `
+    #mmt-hp3-root .tr-sub{margin:14px auto 0;max-width:620px;color:var(--ink-2);font-size:16px;line-height:1.5}
+    #mmt-hp3-root .tr-wrap{display:block}
+    #mmt-hp3-root #vgrid-top .vtitle{white-space:normal;font-size:16px;letter-spacing:0}
+    #mmt-hp3-root .tr-tabs{display:flex;justify-content:center;gap:10px;margin:0 auto 40px;flex-wrap:wrap}
+    #mmt-hp3-root .tr-tab{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-weight:700;font-size:14px;color:var(--ink-2);transition:border-color .2s,background .2s,color .2s}
+    #mmt-hp3-root .tr-tab:hover{border-color:rgba(255,107,26,.5)}
+    #mmt-hp3-root .tr-tab.on{border-color:var(--orange);color:var(--ink);background:rgba(255,107,26,.1)}
+    #mmt-hp3-root .tr-cnt{color:var(--ink-3);font-weight:600}
+    #mmt-hp3-root .tr-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
+    #mmt-hp3-root .tr-d-ex{background:var(--orange)}#mmt-hp3-root .tr-d-ev{background:#3ccf8e}#mmt-hp3-root .tr-d-ba{background:#9a9890}
+    #mmt-hp3-root .tr-tier{margin-bottom:44px;text-align:left}
+    #mmt-hp3-root .tr-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+    #mmt-hp3-root .tr-t{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin:0;color:var(--ink)}
+    #mmt-hp3-root .tr-d{color:var(--ink-3);font-size:14px;margin:4px 0 0}
+    #mmt-hp3-root .tr-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;white-space:nowrap}
+    #mmt-hp3-root .tr-g-ex{color:var(--orange);background:rgba(255,107,26,.12);border:1px solid rgba(255,107,26,.35)}
+    #mmt-hp3-root .tr-g-ev{color:#3ccf8e;background:rgba(60,207,142,.1);border:1px solid rgba(60,207,142,.3)}
+    #mmt-hp3-root .tr-g-ba{color:#c9c7c0;background:rgba(255,255,255,.06);border:1px solid var(--line-2)}
+    #mmt-hp3-root .tr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    #mmt-hp3-root .tr-more-item{display:none}
+    #mmt-hp3-root .tr-open .tr-more-item{display:block}
+    #mmt-hp3-root .tr-open .tr-morewrap{display:none}
+    #mmt-hp3-root .tr-c-ex .vplay{border-color:rgba(255,107,26,.55);box-shadow:0 0 0 3px rgba(255,107,26,.1)}
+    #mmt-hp3-root .tr-lab{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:rgba(0,0,0,.75);line-height:1.2;pointer-events:none}
+    #mmt-hp3-root .tr-l-ex{color:var(--orange)}#mmt-hp3-root .tr-l-ev{color:#3ccf8e}#mmt-hp3-root .tr-l-ba{color:#d6d4cd}
+    #mmt-hp3-root .tr-morewrap{margin-top:18px;text-align:center}
+    #mmt-hp3-root .tr-morebtn{color:var(--ink-2);font-size:14px;font-weight:600;border:1px solid var(--line-2);padding:10px 20px;border-radius:999px;transition:border-color .2s,color .2s}
+    #mmt-hp3-root .tr-morebtn:hover{border-color:var(--orange);color:var(--ink)}
+    #mmt-hp3-root .tr-key{margin:4px auto 0;max-width:820px;border:1px solid var(--line-2);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:rgba(255,255,255,.02);text-align:left}
+    #mmt-hp3-root .tr-key div{font-size:13px;color:var(--ink-2);line-height:1.5}
+    #mmt-hp3-root .tr-key b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px;margin-bottom:4px}
+    #mmt-hp3-root .tr-fine{color:var(--ink-3);font-size:12.5px;text-align:center;margin:18px auto 0;max-width:720px;line-height:1.6}
+    @media(max-width:900px) and (min-width:641px){#mmt-hp3-root .tr-row{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){
+      #mmt-hp3-root .tr-sub{font-size:15px}
+      #mmt-hp3-root .tr-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 30px;padding:0 20px 4px;gap:8px;scrollbar-width:none}
+      #mmt-hp3-root .tr-tabs::-webkit-scrollbar{display:none}
+      #mmt-hp3-root .tr-tab{padding:9px 13px;font-size:13px;white-space:nowrap;flex-shrink:0}
+      #mmt-hp3-root .tr-h{flex-direction:column;align-items:flex-start;gap:8px}
+      #mmt-hp3-root .tr-t{font-size:19px}
+      #mmt-hp3-root .tr-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 4px;scroll-padding-left:20px;scrollbar-width:none}
+      #mmt-hp3-root .tr-row::-webkit-scrollbar{display:none}
+      #mmt-hp3-root .tr-card{flex:0 0 78%;scroll-snap-align:start}
+      #mmt-hp3-root .tr-key{grid-template-columns:1fr;gap:12px}
+    }
+  `;
   document.head.appendChild(styleEl);
 
   /* ---- BODY MOUNT ---- */
@@ -227,14 +275,78 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     return art;
   }
   var CHAL = ['UKPd1ZIfFls','Jxrb0YBrhsk','WzfXfw73Pt0','64IglsflfPI','L3xBTwqYYnE','FKcu3FUjOQc'];
-  var fragTop = document.createDocumentFragment();
+  function byId(id){ return videos.filter(function(x){ return x.id === id; })[0]; }
   var fragBot = document.createDocumentFragment();
-  videos.forEach(function(v, i){
-    if (i < 6) fragTop.appendChild(make(v));
-  });
-  CHAL.forEach(function(id){ var v = videos.filter(function(x){ return x.id === id; })[0]; if (v) fragBot.appendChild(make(v)); });
-  if (hostTop) hostTop.appendChild(fragTop);
+  CHAL.forEach(function(id){ var v = byId(id); if (v) fragBot.appendChild(make(v)); });
   if (hostBot) hostBot.appendChild(fragBot);
+
+  // Tiered results: Exceptional / Everyday / Below average (approved 30 Nov 2026)
+  if (!hostTop) return;
+  var TIERS = [
+    { k:'ex', n:'Exceptional', tag:'Exceptional, not typical', lab:'Exceptional', d:'Our top 3 case studies across all members. Rare outcomes, shown as the ceiling.',
+      ids:['aHhd2KZDCqA','zouE4p2cyB0','ErrtrxNCFU0'] },
+    { k:'ev', n:'Everyday', tag:'Everyday result', lab:'Everyday', d:'What members who apply the process consistently are doing.',
+      ids:['ySooVMJtTBk','gbsFHFZ4oQ4','WzfXfw73Pt0','pIfWy-LvR8w','r368ar02ie8','L3xBTwqYYnE','FKcu3FUjOQc'] },
+    { k:'ba', n:'Below average', tag:'Still building', lab:'Below average', d:'Slower starts, smaller wins and honest learning curves.',
+      ids:['fOKhUgSqEbg','64IglsflfPI','Jxrb0YBrhsk','cr7BMjsIkSs','UKPd1ZIfFls','cFbIvjlWx20'] }
+  ];
+  var SHOW = 3;
+  hostTop.className = 'tr-wrap';
+  var head = hostTop.parentNode.querySelector('.s-head');
+  if (head && !head.querySelector('.tr-sub')) {
+    var sub = document.createElement('p');
+    sub.className = 'tr-sub';
+    sub.textContent = 'The best, the everyday and the slower starts. We show all three, so you know what to actually expect.';
+    var ttl = head.querySelector('.s-title');
+    if (ttl && ttl.nextSibling) head.insertBefore(sub, ttl.nextSibling); else head.appendChild(sub);
+  }
+  var total = 0; TIERS.forEach(function(t){ total += t.ids.length; });
+  var tabs = document.createElement('div');
+  tabs.className = 'tr-tabs'; tabs.setAttribute('role','tablist');
+  tabs.innerHTML = '<button type="button" class="tr-tab on" data-tier="all">All <span class="tr-cnt">' + total + '</span></button>' +
+    TIERS.map(function(t){ return '<button type="button" class="tr-tab" data-tier="' + t.k + '"><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + ' <span class="tr-cnt">' + t.ids.length + '</span></button>'; }).join('');
+  hostTop.appendChild(tabs);
+  TIERS.forEach(function(t){
+    var sec = document.createElement('div');
+    sec.className = 'tr-tier'; sec.setAttribute('data-tier', t.k);
+    sec.innerHTML = '<div class="tr-h"><div><h3 class="tr-t"><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + '</h3><p class="tr-d">' + t.d + '</p></div><span class="tr-tag tr-g-' + t.k + '">' + t.tag + '</span></div>';
+    var row = document.createElement('div'); row.className = 'tr-row';
+    t.ids.forEach(function(id, i){
+      var v = byId(id); if (!v) return;
+      var c = make(v); c.classList.add('tr-card','tr-c-' + t.k);
+      if (i >= SHOW) c.classList.add('tr-more-item');
+      var lab = document.createElement('span'); lab.className = 'tr-lab tr-l-' + t.k; lab.textContent = t.lab;
+      var btn = c.querySelector('.vplay'); if (btn) btn.appendChild(lab);
+      row.appendChild(c);
+    });
+    sec.appendChild(row);
+    var extra = t.ids.length - SHOW;
+    if (extra > 0) {
+      var m = document.createElement('div'); m.className = 'tr-morewrap';
+      m.innerHTML = '<button type="button" class="tr-morebtn">View ' + extra + ' more ' + t.n.toLowerCase() + ' stories</button>';
+      m.querySelector('button').addEventListener('click', function(){ sec.classList.add('tr-open'); });
+      sec.appendChild(m);
+    }
+    hostTop.appendChild(sec);
+  });
+  var key = document.createElement('div');
+  key.className = 'tr-key';
+  key.innerHTML = TIERS.map(function(t){ return '<div><b><span class="tr-dot tr-d-' + t.k + '"></span>' + t.n + '</b>' + ({ex:'Our top case studies. Rare, not typical.',ev:'Members applying the process consistently.',ba:'Slower starts, smaller wins, still building.'})[t.k] + '</div>'; }).join('');
+  hostTop.appendChild(key);
+  var fine = document.createElement('p');
+  fine.className = 'tr-fine';
+  fine.textContent = 'Individual results vary. Exceptional results are not typical and are not a prediction of your results. Trading involves risk. AFSL #460940 / AR #1310836.';
+  hostTop.appendChild(fine);
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('.tr-tab'); if (!b) return;
+    var k = b.getAttribute('data-tier');
+    Array.prototype.forEach.call(tabs.querySelectorAll('.tr-tab'), function(x){ x.classList.toggle('on', x === b); });
+    Array.prototype.forEach.call(hostTop.querySelectorAll('.tr-tier'), function(sec){
+      var match = k === 'all' || sec.getAttribute('data-tier') === k;
+      sec.style.display = match ? '' : 'none';
+      sec.classList.toggle('tr-open', k !== 'all');
+    });
+  });
 })();
 
 // Shared calc helpers
