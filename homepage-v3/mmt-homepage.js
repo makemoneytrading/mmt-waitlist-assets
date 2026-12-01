@@ -297,6 +297,21 @@
       #mmt-hp3-root .eop-h,#mmt-hp3-root .p-h2,#mmt-hp3-root .stories .s-title,#mmt-hp3-root .cwall-h,#mmt-hp3-root .best-title.p-chal-title{font-size:32px}
       #mmt-hp3-root .cd-title span{font-size:24px}
     }
+    /* Phone: hide hero trust line, compact one-row Everything cards (1 Dec 2026) */
+    #mmt-hp3-root .eop-detail{display:none}
+    @media(max-width:640px){
+      #mmt-hp3-root .vsl-trust{display:none!important}
+      #mmt-hp3-root .eop-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+      #mmt-hp3-root .eop-card:nth-child(3){grid-column:auto}
+      #mmt-hp3-root .eop-card{padding:12px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:border-color .2s ease}
+      #mmt-hp3-root .eop-card b{width:26px;height:26px;font-size:12px;margin:0 0 8px;border-radius:8px}
+      #mmt-hp3-root .eop-card h3{font-size:13px;line-height:1.25;margin:0}
+      #mmt-hp3-root .eop-card p{display:none}
+      #mmt-hp3-root .eop-card::after{content:"+";display:block;margin-top:6px;color:var(--orange);font:700 16px/1 'Inter',sans-serif}
+      #mmt-hp3-root .eop-card.on{border-color:rgba(255,107,26,.6)}
+      #mmt-hp3-root .eop-card.on::after{content:"\\2212"}
+      #mmt-hp3-root .eop-detail:not([hidden]){display:block;margin:8px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.75);font:400 14px/1.45 'Inter',sans-serif;text-align:center}
+    }
   `;
   document.head.appendChild(styleEl);
 
@@ -311,6 +326,20 @@
     document.body.innerHTML = ''; // wipe any Wix content
     document.body.appendChild(root);
     document.documentElement.classList.remove('mmt-hp3-prep');
+    (function(){
+      var g=root.querySelector('.eop-grid'); if(!g) return;
+      var d=document.createElement('p'); d.className='eop-detail'; d.hidden=true; g.parentNode.insertBefore(d,g.nextSibling);
+      var cards=g.querySelectorAll('.eop-card');
+      Array.prototype.forEach.call(cards,function(c){
+        c.addEventListener('click',function(){
+          if(!window.matchMedia('(max-width:640px)').matches) return;
+          var was=c.classList.contains('on');
+          Array.prototype.forEach.call(cards,function(x){x.classList.remove('on')});
+          if(was){d.hidden=true;return;}
+          c.classList.add('on'); var t=c.querySelector('p'); d.textContent=t?t.textContent:''; d.hidden=false;
+        });
+      });
+    })();
 
     /* ---- APP JS ---- */
     try {
