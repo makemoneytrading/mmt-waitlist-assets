@@ -790,6 +790,13 @@ function _wireInput(el, onChange){
     return { src: CDN_LOCAL + 'assets/certs/c' + pad(i) + '.webp', label: 'Funded trader certificate ' + pad(i) };
   });
 
+  // Phones: small copies, loaded together once the page has settled (see end of block).
+  var phone = window.matchMedia('(max-width: 767px)').matches;
+  var CDN_SM = 'https://cdn.jsdelivr.net/gh/makemoneytrading/mmt-waitlist-assets@5bdbcf3a4d13b8a164513fc1e4c623bd4078e38c/homepage-v3/';
+  if (phone) payouts.concat(certs).forEach(function (c) {
+    c.sm = c.src.replace(CDN_LOCAL, CDN_SM).replace(/([^\/]+)$/, 'sm/$1');
+  });
+
   // Lightbox for enlarging a cert (in-memory, no dialog API)
   var box = null, boxImg = null;
   function openCert(c) {
@@ -807,7 +814,13 @@ function _wireInput(el, onChange){
       // Mount inside the homepage root: the Wix anti-flash rule hides other direct children of <body>.
       (document.getElementById('mmt-hp3-root') || document.body).appendChild(box);
     }
-    boxImg.src = c.src; boxImg.alt = c.label;
+    boxImg.src = c.sm || c.src; boxImg.alt = c.label;
+    if (c.sm) {
+      // Show the small copy at once, swap in the sharp one when it arrives.
+      var full = new Image();
+      full.onload = function () { if (boxImg.alt === c.label) boxImg.src = c.src; };
+      full.src = c.src;
+    }
     box.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -818,7 +831,8 @@ function _wireInput(el, onChange){
     b.className = 'cert' + (c.paid ? ' cert-paid' : '');
     b.type = 'button';
     b.setAttribute('aria-label', 'Enlarge ' + c.label);
-    b.innerHTML = '<img src="' + c.src + '" alt="' + c.label + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async" />';
+    if (c.sm) b.innerHTML = '<img alt="" data-sm="' + c.sm + '" data-alt="' + c.label + '" decoding="async" />';
+    else b.innerHTML = '<img src="' + c.src + '" alt="' + c.label + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async" />';
     if (dup) { b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
     b.addEventListener('click', function () { openCert(c); });
     return b;
@@ -856,6 +870,25 @@ function _wireInput(el, onChange){
   // a cold jsdelivr edge (which triggers aborts and flashing empty tiles).
   wall.appendChild(buildGroup(payouts, 1, 1));
   wall.appendChild(buildGroup(certs, 7, 1)); // full wall: 1 payout row + 7 certificate rows
+
+  // Lazy loading waits until a tile slides into view, so rows filled in late on
+  // phones. Fetch every small copy after page load, or on the first scroll.
+  if (phone) {
+    var started = false;
+    var start = function () {
+      if (started) return;
+      started = true;
+      wall.querySelectorAll('img[data-sm]').forEach(function (im) {
+        im.src = im.getAttribute('data-sm');
+        im.alt = im.getAttribute('data-alt');
+        im.removeAttribute('data-sm');
+      });
+    };
+    if (document.readyState === 'complete') setTimeout(start, 300);
+    else window.addEventListener('load', function () { setTimeout(start, 300); });
+    setTimeout(start, 2500);
+    document.addEventListener('scroll', start, { capture: true, passive: true, once: true });
+  }
 
   // Wire Best-Results shots to the same lightbox
   document.querySelectorAll('.shotb').forEach(function (b) {
