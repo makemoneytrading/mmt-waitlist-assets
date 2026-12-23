@@ -227,7 +227,7 @@
     #mmt-hp3-root .stories .s-title{font:400 clamp(34px,4.4vw,56px)/1.05 'Anton','Inter',sans-serif;text-transform:uppercase;letter-spacing:0}
     #mmt-hp3-root .stories .s-title .hl{color:var(--orange)}
     /* Results-page style tiers + spread (30 Nov 2026) */
-    #mmt-hp3-root .rs{max-width:960px;margin:0 auto 64px;text-align:center}
+    #mmt-hp3-root .rs{max-width:960px;margin:40px auto 120px;text-align:center}
     #mmt-hp3-root .rs-t{font:400 clamp(28px,3.4vw,40px)/1.1 'Anton','Inter',sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--ink);margin:0 0 10px}
     #mmt-hp3-root .rs-sub{color:var(--ink-2);margin:0 auto 22px;max-width:720px;font-size:16px;line-height:1.5}
     #mmt-hp3-root .rs-bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--line-2)}
@@ -287,7 +287,7 @@
     #mmt-hp3-root .tr-n-ev{color:#f2c14e;border:1px solid rgba(242,193,78,.4)}
     #mmt-hp3-root .tr-n-ba{color:#c3c7cc;border:1px solid var(--line-2)}
     @media(max-width:640px){
-      #mmt-hp3-root .rs{margin-bottom:48px}
+      #mmt-hp3-root .rs{margin-top:32px;margin-bottom:92px}
       #mmt-hp3-root .rs-sub{font-size:15px}
       #mmt-hp3-root .rs-key{gap:min(14px,3vw);font-size:min(13px,3.4vw);flex-wrap:nowrap;white-space:nowrap}
       #mmt-hp3-root .rs-key i{margin-right:min(7px,1.4vw)}
@@ -486,8 +486,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   };
   // Results spread (copy and split supplied by Mitch, 30 Nov 2026). Biggest segment first.
   var SPREAD = [
-    { n:'Everyday = $200 to $1,999', pct:73, c:'#3ccf8e' },
-    { n:'Exceptional = $2,000 and up', pct:21, c:'var(--orange)' },
+    { n:'Everyday = $200 to $1,999', pct:73, c:'var(--orange)' },
+    { n:'Exceptional = $2,000 and up', pct:21, c:'#3ccf8e' },
     { n:'Below average = under $200', pct:6, c:'#9aa0a6' }
   ];
   var rs = document.createElement('div');
