@@ -804,7 +804,8 @@ function _wireInput(el, onChange){
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
       });
-      document.body.appendChild(box);
+      // Mount inside the homepage root: the Wix anti-flash rule hides other direct children of <body>.
+      (document.getElementById('mmt-hp3-root') || document.body).appendChild(box);
     }
     boxImg.src = c.src; boxImg.alt = c.label;
     box.classList.add('open');
