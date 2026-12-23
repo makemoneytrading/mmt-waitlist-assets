@@ -262,7 +262,7 @@
       #mmt-hp3-root .hero .vsl{max-width:min(1000px,calc((70vh - 286px) * 1.7778))}
     }
     #mmt-hp3-root .vsl-thumb{position:absolute;inset:0;z-index:5;background:#0a0807 center/cover no-repeat;pointer-events:none}
-    #mmt-hp3-root .vsl-play{position:absolute;left:49.7%;top:70%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FF6B1A;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .2s}
+    #mmt-hp3-root .vsl-play{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FF6B1A;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .2s}
     #mmt-hp3-root .vsl-frame:hover .vsl-play{transform:translate(-50%,-50%) scale(1.08)}
     #mmt-hp3-root .vsl-play svg{position:absolute;top:26%;left:28%;width:48%;height:48%}
     #mmt-hp3-root .tr-tsub{color:var(--ink-2);font-size:17px;line-height:1.55;margin:0}
@@ -363,7 +363,7 @@
     root.innerHTML = root.innerHTML.split('https://cdn.jsdelivr.net/gh/makemoneytrading/mmt-waitlist-assets@0e6803a6247f45561ac1eb6deabf3baa15f79dd7/homepage-v3/').join(CDN);
     document.body.innerHTML = ''; // wipe any Wix content
     document.body.appendChild(root);
-    // VSL thumbnail (option A, 23 Dec 2026): a visual layer only. Clicks pass through to the
+    // VSL thumbnail (light blur, 23 Dec 2026): a visual layer only. Clicks pass through to the
     // Wistia player underneath, and the layer is removed as soon as the video plays.
     (function () {
       var frame = root.querySelector('.vsl-frame');
@@ -372,7 +372,7 @@
       var th = document.createElement('div');
       th.className = 'vsl-thumb';
       th.setAttribute('aria-hidden', 'true');
-      th.style.backgroundImage = 'url(' + 'https://cdn.jsdelivr.net/gh/makemoneytrading/mmt-waitlist-assets@39be372fbd0339dfa824532d45eb3b207643266a/homepage-v3/assets/vsl-thumb-a.webp)';
+      th.style.backgroundImage = 'url(' + 'https://cdn.jsdelivr.net/gh/makemoneytrading/mmt-waitlist-assets@83f98539035d2b9177a2cca8b28319bd925323e8/homepage-v3/assets/vsl-thumb-light-blur.webp)';
       th.innerHTML = '<span class="vsl-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></span>';
       frame.appendChild(th);
       var clear = function () { th.remove(); clearInterval(poll); };
