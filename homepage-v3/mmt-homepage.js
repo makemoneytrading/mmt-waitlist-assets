@@ -233,6 +233,7 @@
     #mmt-hp3-root .rs-bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--line-2)}
     @media(min-width:641px){#mmt-hp3-root .stories .s-head{display:none}}
     #mmt-hp3-root .stories .s-head .proof-m{margin-top:0}
+    #mmt-hp3-root .stories .rs .rs-h{margin:0 0 16px}
     #mmt-hp3-root .rs-sub b{color:var(--ink);font-weight:700}
     #mmt-hp3-root .rs-link{color:var(--orange);text-decoration:underline;text-underline-offset:3px;font-weight:600}
     #mmt-hp3-root .rs-link:hover{color:#fff}
@@ -447,7 +448,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ];
   var rs = document.createElement('div');
   rs.className = 'rs';
-  rs.innerHTML = '<p class="rs-sub">The average <b>profit per trade</b> over the last 300 posts in our private community was $1,427.</p>' +
+  rs.innerHTML = '<h2 class="s-title rs-h">Average <span class="hl">Profit</span></h2><p class="rs-sub">The average <b>profit per trade</b> over the last 300 posts in our private community was $1,427.</p>' +
     '<div class="rs-bar" role="img" aria-label="' + SPREAD.map(function(x){ return x.pct + '% ' + x.n; }).join(', ') + '">' +
       SPREAD.map(function(x){ return '<span style="width:' + x.pct + '%;background:' + x.c + '">' + x.pct + '%</span>'; }).join('') +
     '</div>' +
