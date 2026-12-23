@@ -497,7 +497,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   TIERS.forEach(function(t){
     var sec = document.createElement('div');
     sec.className = 'tr-tier'; sec.setAttribute('data-tier', t.k);
-    sec.innerHTML = '<div class="tr-head"><span class="tr-pill tr-p-' + t.k + '">' + t.pill + '</span><h3 class="tr-title">' + t.n + ' <span>results.</span></h3><p class="tr-tsub">' + t.sub + '</p></div>';
+    sec.innerHTML = '<div class="tr-head"><h3 class="tr-title">' + t.n + ' <span>results.</span></h3><p class="tr-tsub">' + t.sub + '</p></div>';
     var row = document.createElement('div'); row.className = 'tr-row';
     t.ids.forEach(function(id, i){
       var v = byId(id); if (!v) return;
